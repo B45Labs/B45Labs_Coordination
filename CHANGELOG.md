@@ -5,6 +5,179 @@ This project adheres to [Semantic Versioning](https://semver.org/) and follows t
 
 ---
 
+## [3.1.0] – 2026-12-22
+
+> Six new commands, a new Find and Replace window, a Model Audit that reads your own checklist,
+> and many refinements and fixes.
+
+### Added
+
+- Check Standards is new on the QA/QC panel, right after Check Annotations. It lists every text
+  type and tag type of the project with how much each one is used, so you can see which ones are
+  never used. Look at the whole project or only the current view, and the window stays open while
+  you work: the scope follows the view you activate and a refresh button reads the model again.
+  Every type carries a badge (Equal, Different, Unique, Not analyzed): types whose settings are
+  identical and differ only by name are marked, and the side panel compares the types you select
+  value by value, including what is drawn inside tag families. Replace one or several types with
+  another type of the same category in one Undo, right-click a type to select its instances, open
+  a view that contains it, rename it, copy its name or delete it when unused, and press Purge to
+  remove every listed type that nothing uses.
+- Smart Purge is new on the Model Management panel, right after Parameter Control. It finds what
+  is unused and shows why, instead of purging blindly: view templates, view filters, fill and line
+  patterns, text and dimension styles, imported DWGs, families and materials (materials
+  need Revit 2024 or newer; families are offered on Revit 2023 too). Step 1 picks the categories, grouped like Revit's Purge
+  Unused. Step 2 lists Safe, Chain and Risky items with the reason for each, shows what depends on
+  an item before it is deleted, and removes every nested level in one Undo step. Check patterns
+  deeply reads every loaded family on demand to decide fill and line patterns, shows its progress
+  and can be cancelled. Counts follow Revit's own Purge Unused, so Smart Purge, Check Model Health
+  and the B45 Labs | Connect tools give the same numbers, on Revit 2023 as well.
+- Clear Cloud Cache is new on the Model Management panel, after Smart Purge. It lists the cloud
+  models cached by every Revit you have installed and moves only the ones you pick to a backup
+  folder; restore or delete the backup later. Models open in Revit cannot be cleared, and it works
+  with no document open. A box on each Revit version header ticks all of its models, rows can be
+  selected with Shift, Ctrl or Ctrl+A and ticked together with Space, and several backups can be
+  restored (one per Revit version) or deleted at once.
+- Crop Region Style is new on the Documentation panel, between Create Sheets and Sync Issue Date.
+  Set the line weight (1 to 16), line pattern and color of the crop region lines for the whole
+  project in one small dialog, pick the color in the Windows color panel, and show or hide the crop
+  region in the view types you tick. Apply to the entire project, the active view or the views on
+  the active sheet. Views whose view template controls the crop region are left alone and reported.
+- Batch NWC Export joins the NWC View split on the Clash Analysis panel: export many Revit models
+  to NWC in one run, from files, whole folders or open models. Models with no 3D geometry and
+  models of another Revit version are marked Skipped, every Navisworks exporter option is
+  available (NWC view or entire model, convert linked files, faceting factor 1 to 10), Esc stops
+  between two models, the last batch can be resumed and the result saved as an Excel report.
+  Models are never saved.
+- Batch PDF Export is new on the Documentation panel: export the sheets of many models to PDF in
+  one run. Choose all sheets, a sheet set or ticked sheets per model, one PDF per sheet or per
+  model, build file names from sheet and project information or from a saved Revit PDF setup, and
+  see them before exporting. Esc stops, the last batch can be resumed and the result saved as an
+  Excel report. Models are never saved.
+- Model Audit can import your own checklist. Press Import your checklist in the Template tab and
+  give an Excel, Word or PDF file to an AI app. With any AI app, it writes a .b45audit file that you
+  load with Import the file. With B45 Labs | Connect, the proposed categories and rows arrive in a
+  Proposed checklist card where you press Apply, or Discard to throw it away; nothing changes until
+  you apply (the card needs the next B45 Labs | Connect release). Rename a row or category, and
+  remove a category that still has rows: the rows go to Removed rows with their answers kept.
+  Right-click one or several rows to set the status, clear answers, copy rows, accept or reject a
+  suggestion and open the comment. Items checked in Navisworks now say so, and the score card shows
+  how many are still waiting.
+- Check Elements has Compare Types for walls, floors, roofs and ceilings: it shows which types
+  have the same layers under different names, compares them layer by layer and can move the
+  elements to the type you keep.
+- Create Sheets has a new column, Revisions on Sheet, that assigns existing project revisions to a
+  sheet by number or exact description (several separated by a semicolon). Revit then fills the
+  current revision, its date and its description, so a sheet index that lists them works. The
+  window also shows the sheet numbers and names your fields will produce while you type, and the
+  Print Set field shows an example.
+- Place on Existing Sheet and Copy Detail Sheets can take a reference Revit file from disk as the
+  source with the new Open file button; the file is read in the background, closed again and never
+  changed. Place on Existing Sheet also lists the drafting views, legends and schedules that are on
+  no sheet (a Not on a sheet row) and offers the current model as a source. Select rows with Ctrl
+  and Shift, on the row or on its checkbox.
+- Check Annotations can select every empty tag in one click and delete them after a confirmation
+  that shows the count and the tag types. Check Model Health opens a Workset Distribution window
+  (elements, percent and links per user workset, with a few alerts). Check Model Version has a
+  Model Info button that shows what can be read about a file without opening it.
+- Find and Replace share one window. Find opens it in Find-only mode and Replace adds the Replace
+  with field. Filter the results by sheet and view type, see the whole text with every match
+  highlighted (Before and After in Replace mode), ignore accents, select several results with Ctrl
+  or Shift and replace them in one Undo. Replace All acts on the rows shown and always asks first.
+  Tag text and room numbers are Find only, and linked models are not searched.
+- Send Feedback is back on the Help panel with a new icon.
+- Every text box and dropdown shows an example of what to type, in all five languages, and the
+  typing cursor sits right before it.
+- The commands of the Documentation panel (Sheet / View Navigator, Move Views and Elements, Copy to
+  Another Sheet, Create Sheets, Crop Region Style, Sync Issue Date, Copy Detail Sheets, Place on
+  Existing Sheet, Batch PDF Export, Find, Replace and Check Spelling) now show a short notice, in
+  the tooltip and in the window, that they are moving to B45 Labs | Production and will no longer
+  be part of B45 Labs | Coordination from the next version.
+- The Connect panel has a new AI Requests button. It is one switch for every B45 Labs product on the
+  computer, it is off until you turn it on, and its window follows the plug-in language. B45 Labs |
+  Connect reads the switch, so it takes effect with the next B45 Labs | Connect release.
+- Prepared for the next B45 Labs | Connect release, which this installer does not include: Claude
+  Desktop gets one entry, b45-connect, and Enable in Claude Desktop also writes the folder that
+  newer Claude Desktop versions read; the commands copied for other AI apps ask for the tools that
+  create things; all B45 Labs | Connect tools, Allow always in this session and Automatic are in
+  the release build (each change still asks in Revit, and only requests that create something new
+  can go without a card); an AI app can make 30 change requests every 10 minutes (it was 6); and
+  the read tools find_texts and check_spelling and the ask-first tool propose_replace_texts become
+  available.
+- Tips & Tricks shows each product of the B45 Labs suite with an overview, its changelog and a See changelog button.
+- Join the waiting list for B45 Labs | Production from Plug-in Info or Tips & Tricks: leave your e-mail and we will tell you when it is out.
+- Clear Cloud Cache can apply your answer about one model with changes not synced to all the remaining ones at once.
+
+### Improved
+
+- The update popup opens over the Revit window and is rounded again. Plug-in Info has a new
+  layout: the version and update state of this plug-in, the B45 Labs suite with the state of each
+  product, and the release notes inside the window. The B45 Suite window offers B45 Labs | Connect
+  like the other products.
+- NWC View and Export (Clash Analysis) now writes the NWC file itself instead of opening Autodesk's
+  Navisworks export dialog: it asks only where to save, uses the export options saved by B45 Labs
+  (the same ones as Batch NWC Export, with a button for them in the first window) and ends with
+  Open file and Show in folder.
+- Clash Report Converter writes PDF as well as Excel (a question after you pick the reports), in
+  landscape, with the B45 Labs footer. The PDF needs Microsoft Edge and carries no paths from your
+  computer.
+- Check Model Health counts unused families and family types the way Revit's Purge Unused does, so
+  tag, profile, nested and title block types are no longer counted as unused.
+- Sheet / View Navigator has shorter buttons, no stray blue line, and expands on the same monitor.
+- Get Element Coordinates shows the Command Hint Bar while it waits for a pick.
+- Clash Detector results and ignored warnings now live in your reports folder, in a subfolder for
+  each person, so Erase my data no longer takes them. Without a reports folder nothing changes,
+  and older files are still read and never deleted.
+- Check Elements calls the level of a wall Base Level.
+- Windows are consistent: Cancel or Close on the left and the confirming button on the right, pill
+  buttons, tabs that slide to the option you pick, centered checkbox columns, and button groups
+  that keep their highlight inside the outline.
+- The installer asks on every run whether to install for only you or for all users, updates
+  included, and a silent install stops with an error instead of waiting on a message box.
+- Klash, the mascot, is a pocket robot with a B45 Labs hard hat. A game error closes only the game
+  window and no longer closes Revit.
+- Update links open only trusted B45 Labs pages, CSV exports can no longer run as spreadsheet
+  formulas, and files over 50 MB inside a BCF are skipped.
+- The licence agreement (all five languages) and the privacy policy shown by the installer are
+  updated.
+- Model Audit: Model info opens a window you can keep beside the audit, with the file name, full
+  path, size, last saved, Revit version, links and project data. Change folder, next to the storage
+  path, changes the folder for your reports from the audit window; reports already saved stay where
+  they are. What the AI wrote (suggestion, AI note and AI evidence) is shown on blue cards.
+- Progress bars now have the same look in every window.
+- In Plug-in Info, Release Notes now opens the product's changelog on the website and Check Updates opens the downloads.
+- If the product is installed only for you, choosing All users in the installer now replaces that installation and keeps your settings and data.
+
+### Fixed
+
+- The add-in's main and shared DLL files are now digitally signed. Some of them were not signed in the
+  previous release, which made Windows or security software warn about them.
+- Error reports no longer carry the text of Revit's error messages or file names with spaces, and
+  the same error is recorded at most 5 times a day.
+- Messages on screen no longer replace a word that happens to match your Windows user name.
+- Text note formatting (bold, italic, underline, lists) is kept when you replace text in Find and
+  Replace and in Check Spelling.
+- A file that is still open in another program (worksets list, dictionary, presets, BCF, clash
+  report) is read as last saved instead of failing.
+- A Model Audit standard (.b45audit) written by another version or by an AI app is no longer
+  rejected as not a standard.
+- Change Language and the three-choice dialogs no longer have an empty band on the right and at
+  the bottom.
+- In Portuguese, Spanish, French and Russian the ribbon labels of Place on Existing Sheet (and of
+  Copy Detail Sheets in Spanish, French and Russian) break onto two lines like in English, and the
+  search hints and preview placeholders of the two sheet windows are easier to read.
+- The last page of the installer no longer shows a stray ampersand in Click Finish.
+- When the theme changes between light and dark while a window is open, the whole window now
+  follows. Before, part of it could keep the old background and leave text hard to read.
+- Windows Installed apps now shows the product's icon.
+- About Me: the hidden mascot and mini games are no longer cancelled by one key press too many, Shift or Caps Lock, and the mascot can be called again after Alt+F4.
+
+### Notes
+
+- Full support: Revit 2023, 2024, 2025, 2026 and 2027
+- Smart Purge offers materials on Revit 2024 and newer; families are offered on Revit 2023 too.
+
+---
+
 ## [3.0.0] – 2026-11-15
 
 > A new look for every window, Clash Detector, Check Elements, Model Audit and Send Feedback,
