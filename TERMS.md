@@ -2,7 +2,7 @@
 
 **Effective date:** 2026-01-01  
 **Last updated:** 2026-05-18  
-**Applies to:** B45 Labs | Coordination 3.0.0 (Revit 2023, 2024, 2025, 2026, 2027)
+**Applies to:** B45 Labs | Coordination 3.1.0 (Revit 2023, 2024, 2025, 2026, 2027)
 
 This Terms of Use / End User License Agreement (“Agreement”) is a legal agreement between you (“you”, “your”) and B45 Labs (“B45 Labs”, “we”, “our”, “us”) governing your use of the B45 Labs Revit add-in (the “Software”).
 

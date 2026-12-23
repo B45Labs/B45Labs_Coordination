@@ -1,7 +1,7 @@
 # B45 Labs – Proprietary License Notice
 
 **Last updated:** 2026-05-18
-**Applies to:** B45 Labs | Coordination 3.0.0 (Revit 2023, 2024, 2025, 2026, 2027) and all accompanying documentation.
+**Applies to:** B45 Labs | Coordination 3.1.0 (Revit 2023, 2024, 2025, 2026, 2027) and all accompanying documentation.
 
 Copyright (c) 2026 B45 Labs. All rights reserved.
 
